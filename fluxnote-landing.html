@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FluxNote is a fictional AI meeting workspace that turns calls into decisions, tasks, and searchable team memory." />
+  <meta property="og:title" content="FluxNote — Meetings that move work forward" />
+  <meta property="og:description" content="A fictional responsive landing page for an AI meeting workspace." />
+  <meta property="og:image" content="https://picsum.photos/seed/fluxnote-og/1200/630" />
+  <title>FluxNote Landing Page</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #ffffff;
+      --color-surface-offset: #edeae5;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #6f6b63;
+      --color-text-faint: #a19b90;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #d6e7e3;
+      --color-blue-soft: #dfecef;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(40,37,29,0.05);
+      --shadow-md: 0 8px 28px rgba(40,37,29,0.08);
+      --shadow-lg: 0 18px 50px rgba(40,37,29,0.12);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: min(1120px, calc(100vw - 2rem));
+      --font-display: 'Cabinet Grotesk', 'Inter', sans-serif;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #23211f;
+      --color-surface-offset: #2d2a27;
+      --color-border: #393836;
+      --color-divider: #2c2b29;
+      --color-text: #efede8;
+      --color-text-muted: #b6b2ab;
+      --color-text-faint: #87827b;
+      --color-text-inverse: #171614;
+      --color-primary: #59a7b2;
+      --color-primary-hover: #7db9c1;
+      --color-primary-highlight: #20373b;
+      --color-blue-soft: #1e2b2d;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+      --shadow-md: 0 8px 28px rgba(0,0,0,0.3);
+      --shadow-lg: 0 18px 50px rgba(0,0,0,0.45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #171614;
+        --color-surface: #1c1b19;
+        --color-surface-2: #23211f;
+        --color-surface-offset: #2d2a27;
+        --color-border: #393836;
+        --color-divider: #2c2b29;
+        --color-text: #efede8;
+        --color-text-muted: #b6b2ab;
+        --color-text-faint: #87827b;
+        --color-text-inverse: #171614;
+        --color-primary: #59a7b2;
+        --color-primary-hover: #7db9c1;
+        --color-primary-highlight: #20373b;
+        --color-blue-soft: #1e2b2d;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top right, rgba(1,105,111,0.08), transparent 30%),
+        radial-gradient(circle at left 20%, rgba(1,105,111,0.05), transparent 35%),
+        var(--color-bg);
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -3rem; background: var(--color-primary);
+      color: var(--color-text-inverse); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); z-index: 100;
+    }
+    .skip-link:focus { top: var(--space-4); }
+    .container { width: var(--content); margin-inline: auto; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); padding: var(--space-4) 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 700; }
+    .brand-mark {
+      width: 2.25rem; height: 2.25rem; border-radius: 0.7rem;
+      background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 55%, white));
+      display: grid; place-items: center; box-shadow: var(--shadow-sm); color: white;
+    }
+    .brand svg { width: 1.25rem; height: 1.25rem; }
+    .nav-links {
+      display: flex; align-items: center; gap: var(--space-6);
+      color: var(--color-text-muted); font-size: var(--text-sm);
+    }
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 44px; padding: 0.8rem 1.1rem; border-radius: var(--radius-full);
+      border: 1px solid transparent; transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      font-size: var(--text-sm); font-weight: 700;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--color-primary); color: var(--color-text-inverse); box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary {
+      background: var(--color-surface-2); color: var(--color-text);
+      border-color: color-mix(in srgb, var(--color-text) 12%, transparent);
+    }
+    .icon-btn {
+      min-width: 44px; min-height: 44px; border-radius: var(--radius-full);
+      border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+      background: var(--color-surface);
+      display: inline-grid; place-items: center; color: var(--color-text);
+    }
+
+    .hero {
+      padding: clamp(var(--space-12), 8vw, var(--space-24)) 0 var(--space-16);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-10); align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-5);
+      padding: 0.5rem 0.85rem; border-radius: var(--radius-full); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--color-primary-highlight); color: var(--color-primary); font-weight: 700;
+    }
+    h1 {
+      margin: 0; font-family: var(--font-display); font-size: clamp(2.9rem, 6vw, 5.8rem);
+      line-height: 0.96; letter-spacing: -0.04em; max-width: 10ch;
+    }
+    .hero-copy {
+      margin-top: var(--space-5); color: var(--color-text-muted); max-width: 58ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+    .social-proof {
+      display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-8); color: var(--color-text-muted); font-size: var(--text-sm);
+    }
+    .proof-item strong { display: block; color: var(--color-text); font-size: var(--text-lg); }
+
+    .hero-card {
+      position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 88%, transparent), var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: 1.75rem; padding: var(--space-5); box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(1,105,111,0.12), transparent 40%);
+      pointer-events: none;
+    }
+    .window-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5);
+      color: var(--color-text-muted); font-size: var(--text-xs);
+    }
+    .dots { display: flex; gap: 0.35rem; }
+    .dots span { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--color-divider); }
+    .dashboard {
+      display: grid; gap: var(--space-4);
+    }
+    .panel, .mini-card, .feature, .quote-card, .cta-panel {
+      background: color-mix(in srgb, var(--color-surface-2) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+    .panel { padding: var(--space-5); }
+    .panel-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-4); }
+    .transcript {
+      display: grid; gap: var(--space-3);
+    }
+    .line {
+      padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface);
+      color: var(--color-text-muted); font-size: var(--text-sm);
+    }
+    .line strong { color: var(--color-text); }
+    .right-stack { display: grid; gap: var(--space-4); }
+    .mini-card { padding: var(--space-4); }
+    .mini-card h3 { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+    .metric { font-size: var(--text-xl); font-weight: 800; font-family: var(--font-display); }
+    .task-list { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+    .task {
+      display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm);
+    }
+    .task-dot {
+      width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-top: 0.35rem; background: var(--color-primary);
+      flex: none;
+    }
+
+    section { padding: var(--space-8) 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end; gap: var(--space-4); margin-bottom: var(--space-8);
+    }
+    .section-head h2 {
+      margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1;
+    }
+    .section-head p { margin: 0; max-width: 52ch; color: var(--color-text-muted); }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4);
+    }
+    .feature { padding: var(--space-5); }
+    .feature:nth-child(1) { grid-column: span 2; background: linear-gradient(135deg, var(--color-surface-2), var(--color-blue-soft)); }
+    .feature-tag {
+      display: inline-flex; font-size: var(--text-xs); color: var(--color-primary); background: var(--color-primary-highlight);
+      padding: 0.45rem 0.7rem; border-radius: var(--radius-full); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .feature h3 { margin: var(--space-4) 0 var(--space-3); font-size: var(--text-lg); }
+    .feature p { margin: 0; color: var(--color-text-muted); }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4);
+    }
+    .step {
+      padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .step-index {
+      width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%;
+      background: var(--color-primary-highlight); color: var(--color-primary); font-weight: 800; margin-bottom: var(--space-4);
+    }
+    .step h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+    .step p { margin: 0; color: var(--color-text-muted); }
+
+    .quote-card {
+      padding: var(--space-6); display: grid; gap: var(--space-4);
+      background: linear-gradient(135deg, var(--color-surface), color-mix(in srgb, var(--color-primary-highlight) 55%, var(--color-surface)));
+    }
+    blockquote {
+      margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.15; max-width: 18ch;
+    }
+    .quote-meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+    .pricing {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-4); align-items: stretch;
+    }
+    .price-card, .cta-panel { padding: var(--space-6); }
+    .price-card {
+      border-radius: var(--radius-xl); background: var(--color-surface-2);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); box-shadow: var(--shadow-md);
+    }
+    .price {
+      display: flex; align-items: end; gap: var(--space-2); margin: var(--space-4) 0;
+    }
+    .price strong { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; }
+    .price span { color: var(--color-text-muted); }
+    .price-list { display: grid; gap: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .price-list div { display: flex; gap: var(--space-3); align-items: start; }
+    .tick { color: var(--color-primary); font-weight: 900; }
+
+    .cta-panel {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-highlight) 60%, var(--color-surface-2)), var(--color-surface));
+      display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6);
+    }
+    .cta-panel h3 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
+    .cta-panel p { margin: 0; color: var(--color-text-muted); }
+
+    footer {
+      padding: var(--space-10) 0 var(--space-8); color: var(--color-text-muted); font-size: var(--text-sm);
+    }
+    .footer-row {
+      display: flex; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-6);
+      border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      flex-wrap: wrap;
+    }
+
+    [data-reveal] {
+      opacity: 0; transform: translateY(18px); transition: opacity 600ms ease, transform 600ms ease;
+    }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+
+    .mobile-menu-toggle { display: none; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .pricing, .panel-grid, .feature-grid, .steps { grid-template-columns: 1fr; }
+      .feature:nth-child(1) { grid-column: auto; }
+      .section-head { align-items: start; flex-direction: column; }
+      h1 { max-width: 11ch; }
+      .nav-links { display: none; }
+      .mobile-menu-toggle { display: inline-grid; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: var(--space-10); }
+      .nav { padding: var(--space-3) 0; }
+      .nav-actions .btn-secondary { display: none; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .social-proof { gap: var(--space-4); }
+      .hero-card, .price-card, .cta-panel, .quote-card, .feature, .step, .panel, .mini-card { border-radius: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="FluxNote home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7.5h14"/>
+            <path d="M5 12h9"/>
+            <path d="M5 16.5h11"/>
+            <path d="M17 10l2.5 2.5L17 15"/>
+          </svg>
+        </span>
+        <span>FluxNote</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn mobile-menu-toggle" type="button" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-secondary" href="#pricing">See plans</a>
+        <a class="btn btn-primary" href="#cta">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <div class="eyebrow">AI meeting workspace</div>
+          <h1>Meet less. Decide faster. Remember everything.</h1>
+          <p class="hero-copy">FluxNote is a fictional product that turns live calls into crisp summaries, owner-tagged tasks, and a searchable memory your team can actually use the next day.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cta">Try FluxNote free</a>
+            <a class="btn btn-secondary" href="#workflow">See how it works</a>
+          </div>
+          <div class="social-proof" aria-label="Key metrics">
+            <div class="proof-item"><strong>47 sec</strong> from meeting end to shared recap</div>
+            <div class="proof-item"><strong>92%</strong> fewer missed follow-ups</div>
+            <div class="proof-item"><strong>1 workspace</strong> for notes, tasks, and decisions</div>
+          </div>
+        </div>
+
+        <div class="hero-card" data-reveal>
+          <div class="window-bar">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>Monday sync / live capture</span>
+          </div>
+          <div class="dashboard">
+            <div class="panel panel-grid">
+              <div class="transcript">
+                <div class="line"><strong>Priya:</strong> Push the beta invite to 200 design teams this week.</div>
+                <div class="line"><strong>Arjun:</strong> I’ll own onboarding emails and first-run checklist.</div>
+                <div class="line"><strong>FluxNote:</strong> Decision captured — beta expands on Thursday; owner assigned.</div>
+              </div>
+              <div class="right-stack">
+                <div class="mini-card">
+                  <h3>Auto summary</h3>
+                  <div class="metric">3 decisions</div>
+                </div>
+                <div class="mini-card">
+                  <h3>Next actions</h3>
+                  <div class="task-list">
+                    <div class="task"><span class="task-dot"></span><span>Draft launch email — Arjun</span></div>
+                    <div class="task"><span class="task-dot"></span><span>Review target accounts — Priya</span></div>
+                    <div class="task"><span class="task-dot"></span><span>Ship beta access page — Mira</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <h3>Searchable team memory</h3>
+              <div class="line">Ask: <strong>“What did we decide about onboarding last Friday?”</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2>Built for momentum</h2>
+          </div>
+          <p>Instead of another note-taking app, FluxNote acts like an operational layer for conversations, so decisions turn into visible work with less manual cleanup.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature" data-reveal>
+            <span class="feature-tag">Core flow</span>
+            <h3>Capture meetings as structured output, not messy transcripts.</h3>
+            <p>Every call becomes a clean brief with decisions, blockers, owners, and due dates arranged for scanning in under a minute.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-tag">Context</span>
+            <h3>Ask natural questions later.</h3>
+            <p>Search past calls by topic, person, customer, or project without digging through chat threads and folders.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-tag">Execution</span>
+            <h3>Send follow-ups automatically.</h3>
+            <p>Recaps land in Slack, email, or your project board with owners already tagged and deadlines mapped.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2>How it works</h2>
+          </div>
+          <p>The product story stays simple: listen during the call, structure the signal, then deliver the next steps where your team already works.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step" data-reveal>
+            <div class="step-index">1</div>
+            <h3>Join the conversation</h3>
+            <p>FluxNote connects to Zoom, Meet, and Teams, or records in-person discussions through a lightweight mobile capture mode.</p>
+          </article>
+          <article class="step" data-reveal>
+            <div class="step-index">2</div>
+            <h3>Organize what matters</h3>
+            <p>It groups signals into decisions, tasks, risks, and customer quotes instead of dumping a full transcript on your team.</p>
+          </article>
+          <article class="step" data-reveal>
+            <div class="step-index">3</div>
+            <h3>Ship the follow-through</h3>
+            <p>Summaries, owners, and reminders sync out instantly, so meetings create progress without an extra admin layer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="quote-card" data-reveal>
+          <blockquote>“It feels like having a chief of staff quietly sitting in every meeting.”</blockquote>
+          <div class="quote-meta">Fictional testimonial — Leena Rao, Head of Operations at Northstar Studio</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container pricing">
+        <div class="price-card" data-reveal>
+          <span class="feature-tag">Starter plan</span>
+          <div class="price"><strong>$19</strong><span>per user / month</span></div>
+          <div class="price-list">
+            <div><span class="tick">✓</span><span>Unlimited meeting summaries and decision logs</span></div>
+            <div><span class="tick">✓</span><span>Task extraction with owner and due date detection</span></div>
+            <div><span class="tick">✓</span><span>Slack and email recap delivery</span></div>
+            <div><span class="tick">✓</span><span>Team memory search across the last 12 months</span></div>
+          </div>
+        </div>
+
+        <aside class="cta-panel" id="cta" data-reveal>
+          <div>
+            <span class="feature-tag">Launch offer</span>
+            <h3>Start free for 14 days and bring your next stand-up with you.</h3>
+            <p>No credit card, no complicated setup, and no fake demo flow. This page is fictional, but the structure is production-ready.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#top">Get started</a>
+            <a class="btn btn-secondary" href="mailto:hello@fluxnote.example">Talk to sales</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>FluxNote — fictional landing page concept.</div>
+      <div>Responsive, accessible, light/dark mode ready.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+
+      const renderIcon = () => {
+        toggle.innerHTML = mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        toggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+
+      renderIcon();
+      toggle.addEventListener('click', () => {
+        mode = mode === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', mode);
+        renderIcon();
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('revealed');
+          });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('revealed'));
+      }
+    })();
+  </script>
+</body>
+</html>
